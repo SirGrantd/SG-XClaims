@@ -1,0 +1,14 @@
+repositories {
+    maven {
+        name = 'CurseMaven'
+        url "https://cursemaven.com"
+    }
+}
+
+dependencies {
+    implementation "curse.maven:sg-economy-api-1446971:8176623"
+    implementation "curse.maven:ftb-teams-forge-404468:7369021"
+    implementation "curse.maven:ftb-library-forge-404465:7420412"
+    implementation "curse.maven:architectury-api-419699:5786327"
+    implementation "curse.maven:ftb-chunks-forge-314906:7608681"
+}

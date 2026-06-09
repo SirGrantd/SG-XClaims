@@ -1,0 +1,15 @@
+{
+  "sg_xclaims.claim.success_title_buy_claim": "Claim Purchased!",
+  "sg_xclaims.claim.success_title_buy_claim.plural": "%d Claims Purchased!",
+  "sg_xclaims.claim.success_title_unclaim": "Claim Sold!",
+  "sg_xclaims.claim.success_title_unclaim.plural": "%d Claims Sold!",
+  "sg_xclaims.claim.success_title_buy_load": "Load Purchased!",
+  "sg_xclaims.claim.success_title_buy_load.plural": "%d Loads Purchased!",
+  "sg_xclaims.claim.success_title_sell_load": "Load Sold!",
+  "sg_xclaims.claim.success_title_sell_load.plural": "%d Loads Sold!",
+  "sg_xclaims.claim.success_buy": "Spent $%s",
+  "sg_xclaims.claim.success_sell": "Received $%s",
+  "sg_xclaims.claim.error_title": "You are broke!",
+  "sg_xclaims.claim.error_enough_money": "Not enough money!",
+  "sg_xclaims.claim.error_enough_money_ftb": "You not have enough money to buy!"
+}
