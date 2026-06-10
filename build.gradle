@@ -66,6 +66,7 @@ tasks.withType(ProcessResources).configureEach {
         mod_description: mod_description,
         logo_file: logo_file,
         // CONFIGS LIBS
+        sg_economy_version: sg_economy_version,
         ftbchunks_version: ftbchunks_version,
         ftblibrary_version: ftblibrary_version,
         ftbteams_version: ftbteams_version,
