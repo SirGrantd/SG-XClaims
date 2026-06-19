@@ -1,0 +1,15 @@
+{
+    "sg_xclaims.claim.success_title_buy_claim": "地块已购买！",
+    "sg_xclaims.claim.success_title_buy_claim.plural": "%d 个地块已购买！",
+    "sg_xclaims.claim.success_title_unclaim": "地块已出售！",
+    "sg_xclaims.claim.success_title_unclaim.plural": "%d 个地块已出售！",
+    "sg_xclaims.claim.success_title_buy_load": "加载已购买！",
+    "sg_xclaims.claim.success_title_buy_load.plural": "%d 个加载已购买！",
+    "sg_xclaims.claim.success_title_sell_load": "加载已出售！",
+    "sg_xclaims.claim.success_title_sell_load.plural": "%d 个加载已出售！",
+    "sg_xclaims.claim.success_buy": "花费 $%s",
+    "sg_xclaims.claim.success_sell": "收到 $%s",
+    "sg_xclaims.claim.error_title": "你破产了！",
+    "sg_xclaims.claim.error_enough_money": "钱不够！",
+    "sg_xclaims.claim.error_enough_money_ftb": "你没有足够的钱来购买！"
+}

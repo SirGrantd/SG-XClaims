@@ -20,7 +20,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
-
+import net.sirgrantd.sg_xclaims.configs.ClientConfig;
 import net.sirgrantd.sg_xclaims.configs.ServerConfig;
 import net.sirgrantd.sg_xclaims.events.BuyClaims;
 import net.sirgrantd.sg_xclaims.events.BuyLoad;
@@ -48,6 +48,8 @@ public class SGXClaimsMod {
 		BuyLoad.init();
 		SellLoad.init();
 
+		modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.Config.SPEC,
+				String.format("%s-client.toml", MOD_ID));
 		modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.Config.SPEC,
 				String.format("%s-server.toml", MOD_ID));
 	}

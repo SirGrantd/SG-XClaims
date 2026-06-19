@@ -1,0 +1,15 @@
+{
+  "sg_xclaims.claim.success_title_buy_claim": "Terreno Comprado!",
+  "sg_xclaims.claim.success_title_buy_claim.plural": "%d Terrenos Comprados!",
+  "sg_xclaims.claim.success_title_unclaim": "Terreno Vendido!",
+  "sg_xclaims.claim.success_title_unclaim.plural": "%d Terrenos Vendidos!",
+  "sg_xclaims.claim.success_title_buy_load": "Load Comprado!",
+  "sg_xclaims.claim.success_title_buy_load.plural": "%d Loads Comprados!",
+  "sg_xclaims.claim.success_title_sell_load": "Load Vendido!",
+  "sg_xclaims.claim.success_title_sell_load.plural": "%d Loads Vendidos!",
+  "sg_xclaims.claim.success_buy": "Gasto $%s",
+  "sg_xclaims.claim.success_sell": "Recebido $%s",
+  "sg_xclaims.claim.error_title": "You é pobre!",
+  "sg_xclaims.claim.error_enough_money": "Sem dinheiro irmão!",
+  "sg_xclaims.claim.error_enough_money_ftb": "Você não tem dinheiro suficiente para comprar!"
+}

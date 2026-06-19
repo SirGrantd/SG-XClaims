@@ -16,6 +16,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.sirgrantd.sg_economy.SGEconomyMod;
 import net.sirgrantd.sg_economy.api.EconomyEventProvider;
 import net.sirgrantd.sg_economy.internal.EconomyServices;
+import net.sirgrantd.sg_xclaims.configs.ClientConfig;
 import net.sirgrantd.sg_xclaims.gui.components.SGXImage;
 import net.sirgrantd.sg_xclaims.gui.components.SGXText;
 
@@ -51,10 +52,10 @@ public class SGXClaimGUI {
                     int displayWidth = 96;
                     int displayHeight = 24;
 
-                    int displayPosX = ftbScreenPosX - 100;
-                    int displayPosY = ftbScreenPosY;
+                    int displayPosX = (ftbScreenPosX - 100) + ClientConfig.xDisplayCurrency;
+                    int displayPosY = ftbScreenPosY + ClientConfig.yDisplayCurrency;
 
-                    int fontPosX = displayPosX + displayWidth - 5;
+                    int fontPosX = (displayPosX + displayWidth - 5);
                     int fontPosY = displayPosY + (displayHeight / 2) - 4;
 
                     SGXImage displayImage = new SGXImage(display, displayPosX, displayPosY, displayWidth,
