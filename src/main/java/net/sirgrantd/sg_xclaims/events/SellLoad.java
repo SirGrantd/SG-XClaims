@@ -15,7 +15,6 @@ import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.sirgrantd.sg_economy.api.EconomyEventProvider;
 import net.sirgrantd.sg_economy.api.SGEconomyApi;
 import net.sirgrantd.sg_xclaims.configs.ServerConfig;
 import net.sirgrantd.sg_xclaims.network.toast.payload.SellLoadToastPacket;
@@ -67,14 +66,8 @@ public class SellLoad {
             PENDING.remove(player.getUUID());
         }
 
-        EconomyEventProvider economy = SGEconomyApi.get();
         double profit = ServerConfig.pricePerChunkLoading;
-
-        if (economy.isDecimalSystem()) {
-            economy.depositBalance(player, profit);
-        } else {
-            economy.depositBalanceAsInt(player, (int) profit);
-        }
+        SGEconomyApi.depositBalance(player, profit);
 
         UUID uuid = player.getUUID();
         PROFIT_TICK.merge(uuid, profit, Double::sum);

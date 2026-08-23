@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-import net.sirgrantd.sg_economy.api.EconomyEventProvider;
 import net.sirgrantd.sg_economy.api.SGEconomyApi;
 import net.sirgrantd.sg_xclaims.SGXClaimsMod;
 
@@ -32,13 +31,11 @@ public class ClaimToast implements Toast {
     public ClaimToast(int amount, double priceTotal, MessageType type) {
         boolean isPlural = amount > 1;
 
-        EconomyEventProvider economy = SGEconomyApi.get();
-
         switch (type) {
             case BUY_CLAIM -> {
                 String priceFormatted = String.format("%.2f", priceTotal);
 
-                if (!economy.isDecimalSystem()) {
+                if (!SGEconomyApi.isDecimalSystem()) {
                     priceFormatted = String.format("%d", (int) Math.round(priceTotal));
                 }
 
@@ -53,7 +50,7 @@ public class ClaimToast implements Toast {
             case SELL_CLAIM -> {
                 String priceFormatted = String.format("%.2f", priceTotal);
 
-                if (!economy.isDecimalSystem()) {
+                if (!SGEconomyApi.isDecimalSystem()) {
                     priceFormatted = String.format("%d", (int) Math.round(priceTotal));
                 }
 
@@ -68,7 +65,7 @@ public class ClaimToast implements Toast {
             case BUY_LOAD -> {
                 String priceFormatted = String.format("%.2f", priceTotal);
 
-                if (!economy.isDecimalSystem()) {
+                if (!SGEconomyApi.isDecimalSystem()) {
                     priceFormatted = String.format("%d", (int) Math.round(priceTotal));
                 }
 
@@ -83,7 +80,7 @@ public class ClaimToast implements Toast {
             case SELL_LOAD -> {
                 String priceFormatted = String.format("%.2f", priceTotal);
 
-                if (!economy.isDecimalSystem()) {
+                if (!SGEconomyApi.isDecimalSystem()) {
                     priceFormatted = String.format("%d", (int) Math.round(priceTotal));
                 }
 

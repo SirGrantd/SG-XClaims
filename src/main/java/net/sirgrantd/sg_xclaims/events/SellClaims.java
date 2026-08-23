@@ -18,7 +18,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
-import net.sirgrantd.sg_economy.api.EconomyEventProvider;
 import net.sirgrantd.sg_economy.api.SGEconomyApi;
 import net.sirgrantd.sg_xclaims.configs.ServerConfig;
 import net.sirgrantd.sg_xclaims.network.toast.payload.SellClaimToastPacket;
@@ -96,14 +95,8 @@ public class SellClaims {
             }
         }
 
-        EconomyEventProvider economy = SGEconomyApi.get();
         double totalProfit = claimProfit + loadProfit; // Junta o lucro dos dois
-
-        if (economy.isDecimalSystem()) {
-            economy.depositBalance(player, totalProfit);
-        } else {
-            economy.depositBalanceAsInt(player, (int) totalProfit);
-        }
+        SGEconomyApi.depositBalance(player, totalProfit);
 
         UUID uuid = player.getUUID();
         CLAIM_PROFIT_TICK.merge(uuid, claimProfit, Double::sum);

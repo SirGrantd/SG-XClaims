@@ -3,10 +3,15 @@ repositories {
         name = 'CurseMaven'
         url "https://cursemaven.com"
     }
+    flatDir {
+        dirs 'libs'
+    }
 }
 
 dependencies {
-    implementation "curse.maven:sg-economy-api-1446971:8176623"
+    implementation "net.sirgrantd:sg_economy:${sg_economy_version}"
+    implementation "net.sirgrantd:celesthyd:${celesthyd_version}"
+
     implementation "curse.maven:ftb-teams-forge-404468:7369021"
     implementation "curse.maven:ftb-library-forge-404465:7420412"
     implementation "curse.maven:architectury-api-419699:5786327"

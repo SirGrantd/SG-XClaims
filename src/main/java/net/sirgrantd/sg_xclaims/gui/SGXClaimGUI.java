@@ -14,8 +14,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.sirgrantd.sg_economy.SGEconomyMod;
-import net.sirgrantd.sg_economy.api.EconomyEventProvider;
-import net.sirgrantd.sg_economy.internal.EconomyServices;
+import net.sirgrantd.sg_economy.api.SGEconomyApi;
 import net.sirgrantd.sg_xclaims.configs.ClientConfig;
 import net.sirgrantd.sg_xclaims.gui.components.SGXImage;
 import net.sirgrantd.sg_xclaims.gui.components.SGXText;
@@ -23,20 +22,19 @@ import net.sirgrantd.sg_xclaims.gui.components.SGXText;
 @EventBusSubscriber({ Dist.CLIENT })
 public class SGXClaimGUI {
     private static final ResourceLocation DISPLAY_VIEW = ResourceLocation.fromNamespaceAndPath(
-            SGEconomyMod.MOD_ID, "textures/gui/display_view_default.png");
+            SGEconomyMod.MOD_ID, "textures/gui/sprites/display_view_default.png");
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void onScreenRender(ScreenEvent.Render.Post event) {
-        EconomyEventProvider economy = EconomyServices.get();
         Player player = Minecraft.getInstance().player;
 
         if (player != null && ModList.get().isLoaded("sg_economy")) {
             String currencyString = "0";
 
-            if (economy.isDecimalSystem()) {
-                currencyString = String.format("%.2f", economy.getBalance(player));
+            if (SGEconomyApi.isDecimalSystem()) {
+                currencyString = String.format("%.2f", SGEconomyApi.getBalance(player));
             } else {
-                currencyString = String.format("%d", economy.getBalanceAsInt(player));
+                currencyString = String.format("%d", (long) SGEconomyApi.getBalance(player));
             }
 
             Screen currentScreen = event.getScreen();

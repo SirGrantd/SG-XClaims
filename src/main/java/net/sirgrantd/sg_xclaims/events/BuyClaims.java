@@ -18,7 +18,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
-import net.sirgrantd.sg_economy.api.EconomyEventProvider;
 import net.sirgrantd.sg_economy.api.SGEconomyApi;
 import net.sirgrantd.sg_xclaims.configs.ServerConfig;
 import net.sirgrantd.sg_xclaims.network.toast.ClaimToast;
@@ -56,34 +55,17 @@ public class BuyClaims {
             return CompoundEventResult.pass();
         }
 
-        EconomyEventProvider economy = SGEconomyApi.get();
+        double balance = SGEconomyApi.getBalance(player);
 
-        if (economy.isDecimalSystem()) {
-            double balance = economy.getBalance(player);
-
-            if (balance < ServerConfig.pricePerChunk) {
-                IS_ERROR.put(player.getUUID(), true);
-                return CompoundEventResult
-                        .interruptTrue(ClaimResult.customProblem("sg_xclaims.claim.error_enough_money_ftb"));
-            }
-
-            PENDING.computeIfAbsent(player.getUUID(), uuid -> ConcurrentHashMap.newKeySet()).add(claimedChunk.getPos());
-
-            return CompoundEventResult.pass();
-
-        } else {
-            int balance = (int) economy.getBalanceAsInt(player);
-
-            if (balance < (int) ServerConfig.pricePerChunk) {
-                IS_ERROR.put(player.getUUID(), true);
-                return CompoundEventResult
-                        .interruptTrue(ClaimResult.customProblem("sg_xclaims.claim.error_enough_money_ftb"));
-            }
-
-            PENDING.computeIfAbsent(player.getUUID(), uuid -> ConcurrentHashMap.newKeySet()).add(claimedChunk.getPos());
-
-            return CompoundEventResult.pass();
+        if (balance < ServerConfig.pricePerChunk) {
+            IS_ERROR.put(player.getUUID(), true);
+            return CompoundEventResult
+                    .interruptTrue(ClaimResult.customProblem("sg_xclaims.claim.error_enough_money_ftb"));
         }
+
+        PENDING.computeIfAbsent(player.getUUID(), uuid -> ConcurrentHashMap.newKeySet()).add(claimedChunk.getPos());
+
+        return CompoundEventResult.pass();
     }
 
     private static void afterClaim(CommandSourceStack source, ClaimedChunk claimedChunk) {
@@ -96,14 +78,8 @@ public class BuyClaims {
         if (set.isEmpty())
             PENDING.remove(player.getUUID(), set);
 
-        EconomyEventProvider economy = SGEconomyApi.get();
         double pricePerChunk = ServerConfig.pricePerChunk;
-
-        if (economy.isDecimalSystem()) {
-            economy.withdrawBalance(player, pricePerChunk);
-        } else {
-            economy.withdrawBalance(player, (int) pricePerChunk);
-        }
+        SGEconomyApi.withdrawBalance(player, pricePerChunk);
 
         UUID uuid = player.getUUID();
         COST_TICK.merge(uuid, pricePerChunk, Double::sum);
