@@ -1,18 +1,22 @@
 package net.sirgrantd.sg_xclaims.configs;
 
+import net.minecraft.server.MinecraftServer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import net.sirgrantd.sg_xclaims.SGXClaimsMod;
+import net.sirgrantd.sg_xclaims.network.config.payload.SyncServerConfigS2C;
 
 @EventBusSubscriber(modid = SGXClaimsMod.MOD_ID)
 public class ServerConfig {
 
-    public static double pricePerChunk;
-    public static double pricePerChunkLoading;
+    public static volatile double pricePerChunk;
+    public static volatile double pricePerChunkLoading;
 
     public static class Config {
         public static final ModConfigSpec.Builder CONFIG_BUILDER = new ModConfigSpec.Builder();
@@ -44,8 +48,42 @@ public class ServerConfig {
     }
 
     public static void bakeConfig() {
-        pricePerChunk = Config.PRICE_PER_CHUNK.get();
-        pricePerChunkLoading = Config.PRICE_PER_CHUNK_LOADING.get();
+        bakeConfigInternal();
+    }
+
+    private static boolean bakeConfigInternal() {
+        if (!Config.SPEC.isLoaded()) {
+            return false;
+        }
+
+        double nextPricePerChunk = Config.PRICE_PER_CHUNK.get();
+        double nextPricePerChunkLoading = Config.PRICE_PER_CHUNK_LOADING.get();
+
+        boolean syncedChanged = Double.compare(pricePerChunk, nextPricePerChunk) != 0
+                || Double.compare(pricePerChunkLoading, nextPricePerChunkLoading) != 0;
+
+        pricePerChunk = nextPricePerChunk;
+        pricePerChunkLoading = nextPricePerChunkLoading;
+
+        return syncedChanged;
+    }
+
+    private static void syncConfigToPlayers() {
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null || !server.isRunning()) {
+            return;
+        }
+
+        server.execute(() -> {
+            if (!server.isRunning()
+                    || server.getPlayerList() == null
+                    || server.getPlayerList().getPlayers().isEmpty()) {
+                return;
+            }
+
+            PacketDistributor.sendToAllPlayers(
+                    new SyncServerConfigS2C(pricePerChunk, pricePerChunkLoading));
+        });
     }
 
     @SubscribeEvent
@@ -53,7 +91,7 @@ public class ServerConfig {
         if (event.getConfig().getType() == ModConfig.Type.SERVER
                 && event.getConfig().getSpec() == Config.SPEC) {
 
-            bakeConfig();
+            bakeConfigInternal();
         }
     }
 
@@ -62,7 +100,9 @@ public class ServerConfig {
         if (event.getConfig().getType() == ModConfig.Type.SERVER
                 && event.getConfig().getSpec() == Config.SPEC) {
 
-            bakeConfig();
+            if (bakeConfigInternal()) {
+                syncConfigToPlayers();
+            }
         }
     }
 }
